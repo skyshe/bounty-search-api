@@ -98,30 +98,36 @@ npm run dev
 
 Server will start on `http://localhost:3000`
 
-## Deploy to Render
+## Deploy
 
-### 1. Push to GitHub
+### Option 1: Deploy to Fly.io (Recommended, no credit card required)
+
+1. Install flyctl: https://fly.io/docs/hands-on/installing/
+2. Authenticate:
 ```bash
-git init
-git add .
-git commit -m "Initial commit: GitHub Bounty API"
-git branch -M main
-git remote add origin <your-github-repo-url>
-git push -u origin main
+fly auth login
 ```
+3. Deploy:
+```bash
+fly launch
+```
+4. Follow the prompts, it will automatically detect the Node.js app
+5. After deployment, set environment variable:
+```bash
+fly secrets set GITHUB_TOKEN=your_github_token
+```
+6. Done! Your app will be available at `https://github-bounty-api.fly.dev`
 
-### 2. Connect to Render
-1. Go to [Render Dashboard](https://dashboard.render.com/)
-2. Click "New" → "Web Service"
-3. Connect your GitHub repository
-4. Configure:
-   - **Name**: `github-bounty-api`
-   - **Environment**: `Node`
-   - **Build Command**: `npm install`
-   - **Start Command**: `npm start`
-5. Add environment variable:
+### Option 2: Deploy to Render
+
+1. Push to GitHub is already done
+2. Go to [Render Dashboard](https://dashboard.render.com/)
+3. Click "New" → "Web Service"
+4. Connect your GitHub repository: `skyshe/github-bounty-api`
+5. Settings will be auto-detected from `render.yaml`
+6. Add environment variable:
    - `GITHUB_TOKEN` (optional but recommended)
-6. Click "Create Web Service"
+7. Click "Create Web Service"
 
 Render will automatically deploy and give you a URL like `https://github-bounty-api.onrender.com`
 
