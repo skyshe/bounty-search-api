@@ -1,4 +1,4 @@
-app = "github-bounty-api"
+app = "bounty-search-api"
 primary_region = "sin"
 
 [http_service]
